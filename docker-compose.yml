@@ -1,0 +1,18 @@
+services:
+  creditdaddy:
+    build: .
+    container_name: creditdaddy
+    restart: unless-stopped
+    ports:
+      - "47860:47860"
+    environment:
+      - TZ=Asia/Shanghai
+      - CREDITDADDY_HOME=/data
+      - HOST=0.0.0.0
+      - PORT=47860
+    volumes:
+      - ./data:/data:rw
+      - ./ms/modelscope.token:/run/modelscope.token:ro
+      - ./ms/cookiecloud.json:/run/cookiecloud.json:ro
+      - /vol1/1000/pt_tasks/.gw_tg.env:/run/gw_tg.env:ro
+      - ./ms/state:/state:rw

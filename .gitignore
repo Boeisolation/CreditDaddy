@@ -15,3 +15,11 @@ desktop/server.bak-*/
 release-files/
 fnos-packaging/app/server/
 .tmp-ca-probe/
+
+# Local runtime & secrets (NAS deploy)
+data/
+ms/modelscope.token
+ms/cookiecloud.json
+ms/state/
+ms/*.log
+._*
